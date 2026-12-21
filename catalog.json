@@ -1,0 +1,652 @@
+{
+  "categories": [
+    "Dental Reçineler",
+    "3D Yazıcılar",
+    "Dental Tarayıcılar",
+    "CAD/CAM Sistemleri",
+    "Porselen Tozları",
+    "Laboratuvar Ekipmanları",
+    "Sarf Malzemeleri"
+  ],
+  "brands": [
+    "Dentsply Sirona",
+    "Dr. MAT Dental",
+    "Formlabs",
+    "Goldental",
+    "Horico",
+    "Ivoclar",
+    "Keram & Keramik",
+    "Mask3D Systems",
+    "MPF",
+    "Noritake",
+    "NSK",
+    "Renfert",
+    "Şirin Dental",
+    "VITA",
+    "Zahndent",
+    "Zhermack"
+  ],
+  "products": [
+    [
+      759,
+      "Mask3D Systems",
+      "Dental Model Pro",
+      "Dental Reçineler",
+      "Hızlı model baskıları için geliştirilen reçine, ince ayrıntıları ve modelin ölçülerini korur. Mocha, Derma ve gri renkleri bulunur."
+    ],
+    [
+      745,
+      "Formlabs",
+      "Form 4",
+      "3D Yazıcılar",
+      "LFD teknolojisiyle çalışan masaüstü reçine yazıcısı. Mask3D reçineleri için Open Material Mode ve uygun baskı profili gerekir."
+    ],
+    [
+      635,
+      "NSK",
+      "Ultimate XL-K",
+      "Laboratuvar Ekipmanları",
+      "Laboratuvar çalışmalarında hızı dizinizle ayarlayabileceğiniz mikromotor. Set, kontrol ünitesi, motorlu el aleti ve standı içerir."
+    ],
+    [
+      637,
+      "Zahndent",
+      "3D-Pro-ML zirkonya blok",
+      "CAD/CAM Sistemleri",
+      "Çok katmanlı yapısıyla restorasyonda kademeli renk geçişi sağlar. Teklif için istediğiniz rengi ve blok kalınlığını belirtin."
+    ],
+    [
+      758,
+      "Mask3D Systems",
+      "Model Z",
+      "Dental Reçineler",
+      "Keskin kenarları ve ince yüzey ayrıntılarını aktaran model reçinesi. Düşük nem tutma özelliği sayesinde modelin formunu korumaya yardımcı olur."
+    ],
+    [
+      757,
+      "Mask3D Systems",
+      "Nano Kompozit",
+      "Dental Reçineler",
+      "Nano dolgulu baskı reçinesi, restorasyonlarda doğal görünümlü yüzeyler için geliştirilmiştir. Görselde Light tonu yer alıyor."
+    ],
+    [
+      752,
+      "Mask3D Systems",
+      "Mock-Up Resin",
+      "Dental Reçineler",
+      "Diş formunu ve gülüş tasarımını prova aşamasında değerlendirmek için kullanılır. Light, Medium ve Bleach tonları bulunur."
+    ],
+    [
+      753,
+      "Mask3D Systems",
+      "Temporary Resin",
+      "Dental Reçineler",
+      "Geçici restorasyon ve prova baskıları için reçine. Light, Medium ve Bleach tonları arasından çalışmanıza uygun rengi seçebilirsiniz."
+    ],
+    [
+      751,
+      "Mask3D Systems",
+      "Splint Hard",
+      "Dental Reçineler",
+      "Dijital olarak tasarlanan dental plakların üretiminde kullanılır. Baskı sonrasında plağın biçimini koruması için geliştirilmiştir."
+    ],
+    [
+      750,
+      "Mask3D Systems",
+      "Surgical Guide",
+      "Dental Reçineler",
+      "Planlama yazılımında tasarlanan cerrahi rehberlerin üç boyutlu baskısı için reçine. Rehberdeki konumlandırma ayrıntılarını modele aktarır."
+    ],
+    [
+      749,
+      "Mask3D Systems",
+      "Custom Tray / Kaşık",
+      "Dental Reçineler",
+      "Hastaya özel ölçü kaşıklarını dijital model üzerinden üretmek için kullanılır. Kaşığın sapı ve kenarları aynı baskıda şekillendirilebilir."
+    ],
+    [
+      748,
+      "Mask3D Systems",
+      "Denture Resin",
+      "Dental Reçineler",
+      "Hareketli protezlerin kaide bölümünü basmak için kullanılan reçine. İnce yüzey ayrıntılarını ve diş eti formunu yansıtır."
+    ],
+    [
+      747,
+      "Mask3D Systems",
+      "Gingiva / Diş Eti",
+      "Dental Reçineler",
+      "Çalışma modellerinde diş etini taklit eden esnek parçalar oluşturur. Yırtılmaya dayanıklı yapısı, parçaların takılıp çıkarılmasını kolaylaştırır."
+    ],
+    [
+      746,
+      "Mask3D Systems",
+      "Gumbase",
+      "Dental Reçineler",
+      "Protez çalışmalarında diş eti görünümünü oluşturmak için kullanılan pembe reçine. İnce detayları aktarır ve 500 gramlık ambalajda sunulur."
+    ],
+    [
+      639,
+      "Zahndent",
+      "Masaüstü dental tarayıcı",
+      "Dental Tarayıcılar",
+      "Alçı modelleri dijital ortama aktarmak için kullanılan laboratuvar tarayıcısı. Yazılım ve bağlantı uyumu için kullandığınız CAD sistemini paylaşın."
+    ],
+    [
+      640,
+      "Zahndent",
+      "ZD-I 900 Fly",
+      "Dental Tarayıcılar",
+      "Ağız içi ölçüleri dijital ortama aktarmak için el tipi tarayıcı. Yazılım, aksesuar ve paket seçeneklerini teklif sırasında öğrenebilirsiniz."
+    ],
+    [
+      638,
+      "Zahndent",
+      "Zirkonya blok çeşitleri",
+      "CAD/CAM Sistemleri",
+      "Farklı renk ve kalınlıklarda zirkonya disk seçenekleri. Freze cihazınıza uygun diski seçmek için cihaz modelinizi ve renk kodunu iletin."
+    ],
+    [
+      636,
+      "Zahndent",
+      "Dental blok çeşitleri",
+      "CAD/CAM Sistemleri",
+      "Dijital tasarımların frezelenmesinde kullanılan dental bloklar. Malzeme, ölçü ve cihaz uyumuna göre seçenekleri karşılaştırabilirsiniz."
+    ],
+    [
+      618,
+      "",
+      "Zirkonya DC frez çeşitleri",
+      "CAD/CAM Sistemleri",
+      "Redon, Roland, VHF, Arum, Amann Girrbach ve imes-icore sistemlerine uygun frez seçenekleri. Sipariş için cihaz modeli ve uç çapı gerekir."
+    ],
+    [
+      634,
+      "Horico",
+      "Sinter elmas diskler",
+      "Sarf Malzemeleri",
+      "Laboratuvarda kesim ve şekillendirme için sinter elmas diskler. Çalıştığınız malzemeye göre disk çapı ve kalınlığını seçebilirsiniz."
+    ],
+    [
+      633,
+      "Renfert",
+      "lay:art ve Genius fırçalar",
+      "Sarf Malzemeleri",
+      "Seramik tabakalama ve kontur çalışmaları için farklı uç biçimlerinde modelaj fırçaları. Seri ve uç numarasıyla fiyat isteyebilirsiniz."
+    ],
+    [
+      617,
+      "MPF",
+      "Dental porselen fırçaları",
+      "Sarf Malzemeleri",
+      "Porseleni restorasyonun üzerine taşıyıp ince detayları şekillendirmek için fırçalar. Farklı uç ve sap seçenekleri bulunur."
+    ],
+    [
+      632,
+      "Şirin Dental",
+      "NiCr alaşım",
+      "Sarf Malzemeleri",
+      "Dental döküm çalışmalarına yönelik nikel-krom alaşımı. Ambalaj miktarı ve malzemenin teknik özellikleri için ürün bilgisi isteyebilirsiniz."
+    ],
+    [
+      620,
+      "Zhermack",
+      "Gingifast Elastic / Rigid",
+      "Sarf Malzemeleri",
+      "Model üzerinde diş eti maskesi hazırlamak için silikon. Çalışmanın gerektirdiği esnekliğe göre Elastic veya Rigid seçilebilir."
+    ],
+    [
+      621,
+      "",
+      "Dental tornavida seti",
+      "Sarf Malzemeleri",
+      "Renk kodlu tornavidaları tek standın üzerinde bir arada tutan laboratuvar seti. Bağlantı tipinize uygun uçları sipariş öncesinde kontrol edelim."
+    ],
+    [
+      631,
+      "Ivoclar",
+      "IPS e.max ve polisaj ürünleri",
+      "Porselen Tozları",
+      "Seramik restorasyonların karakterizasyonu ve yüzey bitimi için IPS e.max malzemeleri ve polisaj pastaları. Ürün koduyla teklif alabilirsiniz."
+    ],
+    [
+      619,
+      "Ivoclar",
+      "IPS e.max Ceram Refill",
+      "Porselen Tozları",
+      "IPS e.max Ceram serisinde kullandığınız tabakalama tozunu tek ambalajla yenileyebilirsiniz. Renk ve kütle kodunu belirtmeniz yeterli."
+    ],
+    [
+      630,
+      "Keram & Keramik",
+      "EXOP opaker likidi",
+      "Porselen Tozları",
+      "Porselen çalışmalarında toz opakerin karıştırılmasında kullanılan likit. 250 ml ambalaj seçeneğiyle sunulur."
+    ],
+    [
+      629,
+      "Dentsply Sirona",
+      "Ceramco 3",
+      "Porselen Tozları",
+      "Metal destekli seramik çalışmalarında kullanılan porselen serisi. İhtiyacınız olan tabakalama malzemesini ve renk kodunu paylaşın."
+    ],
+    [
+      627,
+      "VITA",
+      "Dental porselen çeşitleri",
+      "Porselen Tozları",
+      "Farklı altyapı ve tabakalama tekniklerine uygun porselenler. Kullandığınız VITA serisine göre renk ve ambalaj seçeneklerini öğrenebilirsiniz."
+    ],
+    [
+      628,
+      "Noritake",
+      "EX-3 ve CZR porselenler",
+      "Porselen Tozları",
+      "Metal altyapılarda EX-3, zirkonya altyapılarda CZR serisi için renk ve kütle seçenekleri. Seri ve renk koduyla teklif isteyebilirsiniz."
+    ],
+    [
+      626,
+      "Dr. MAT Dental",
+      "CAD/CAM Scan Spray White",
+      "CAD/CAM Sistemleri",
+      "Optik tarama öncesinde parlak model yüzeylerini matlaştıran beyaz tarama spreyi. Yüzey yansımalarının azaltılmasına yardımcı olur."
+    ],
+    [
+      623,
+      "Goldental",
+      "Buharlı temizleme cihazı",
+      "Laboratuvar Ekipmanları",
+      "Diş laboratuvarında parçaların yüzeyindeki kalıntıları buharla temizlemek için masaüstü cihaz. Hazne kapasitesi ve model seçeneklerini sorabilirsiniz."
+    ],
+    [
+      622,
+      "",
+      "Masaüstü aspirasyon cihazı",
+      "Laboratuvar Ekipmanları",
+      "Ayarlanabilir emiş kolu çalışma alanına yönlendirilebilir. Cihaz ölçüleri ve filtre seçenekleri için tezgâhınızın kullanım alanını paylaşın."
+    ]
+  ],
+  "images": {
+    "617": "assets/products/617.webp",
+    "618": "assets/products/618.webp",
+    "619": "assets/products/619.webp",
+    "620": "assets/products/620.webp",
+    "621": "assets/products/621.webp",
+    "622": "assets/products/622.webp",
+    "623": "assets/products/623.webp",
+    "626": "assets/products/626.webp",
+    "627": "assets/products/627.webp",
+    "628": "assets/products/628.webp",
+    "629": "assets/products/629.webp",
+    "630": "assets/products/630.webp",
+    "631": "assets/products/631.webp",
+    "632": "assets/products/632.webp",
+    "633": "assets/products/633.webp",
+    "634": "assets/products/634.webp",
+    "635": "assets/products/nsk-ultimate-xl-k.webp",
+    "636": "assets/products/636.webp",
+    "637": "assets/products/637.webp",
+    "638": "assets/products/638.webp",
+    "639": "assets/products/zahndent-tarayici.webp",
+    "640": "assets/products/640.webp",
+    "745": "assets/layout/form-4.webp",
+    "746": "assets/products/mask3d-gumbase.webp",
+    "747": "assets/products/mask3d-gingiva.webp",
+    "748": "assets/products/mask3d-denture-resin.webp",
+    "749": "assets/products/mask3d-custom-tray.webp",
+    "750": "assets/products/mask3d-surgical-guide.webp",
+    "751": "assets/products/mask3d-splint-hard.webp",
+    "752": "assets/products/mask3d-mock-up.webp",
+    "753": "assets/products/mask3d-temporary.webp",
+    "757": "assets/products/mask3d-nano-kompozit.webp",
+    "758": "assets/products/mask3d-model-z.webp",
+    "759": "assets/products/mask3d-dental-model-pro.webp"
+  },
+  "details": {
+    "617": {
+      "image": "assets/detail/617.webp",
+      "style": "contain"
+    },
+    "618": {
+      "image": "assets/detail/618.webp",
+      "style": "contain",
+      "type": "CAD/CAM frezleri",
+      "facts": {
+        "Uyumlu sistemler": "Redon, Roland, VHF, Arum, Amann Girrbach, imes-icore",
+        "Uç çapı örnekleri": "0,6 mm, 1 mm ve 2 mm"
+      }
+    },
+    "619": {
+      "image": "assets/detail/619.webp"
+    },
+    "620": {
+      "image": "assets/detail/620.webp"
+    },
+    "621": {
+      "image": "assets/detail/621.webp",
+      "type": "El aletleri"
+    },
+    "622": {
+      "image": "assets/detail/622.webp",
+      "style": "contain",
+      "type": "Aspirasyon sistemleri",
+      "facts": {
+        "Gövde ölçüleri": "21,5 × 19,5 × 7 cm",
+        "Emiş kolu": "19 – 58,5 cm"
+      }
+    },
+    "623": {
+      "image": "assets/detail/623.webp",
+      "style": "contain"
+    },
+    "626": {
+      "image": "assets/detail/626.webp"
+    },
+    "627": {
+      "image": "assets/detail/627.webp"
+    },
+    "628": {
+      "image": "assets/detail/628.webp"
+    },
+    "629": {
+      "image": "assets/detail/629.webp"
+    },
+    "630": {
+      "image": "assets/detail/630.webp",
+      "position": "center 88%"
+    },
+    "631": {
+      "image": "assets/detail/631.webp"
+    },
+    "632": {
+      "image": "assets/detail/632.webp"
+    },
+    "633": {
+      "image": "assets/detail/633.webp"
+    },
+    "634": {
+      "image": "assets/detail/634.webp"
+    },
+    "635": {
+      "image": "assets/products/nsk-ultimate-xl-k.webp",
+      "style": "studio",
+      "facts": {
+        "Model": "UMXL-KT · Tork tipi",
+        "Besleme": "230 V",
+        "Kontrol ünitesi": "90 × 270 × 230 mm · 3,2 kg"
+      },
+      "source": "https://turkey.nsk-dental.com/products/dental-laboratory/dental-ultimate-xl"
+    },
+    "636": {
+      "image": "assets/detail/636.webp"
+    },
+    "637": {
+      "image": "assets/detail/637.webp"
+    },
+    "638": {
+      "image": "assets/detail/638.webp"
+    },
+    "639": {
+      "image": "assets/detail/639.webp",
+      "style": "contain"
+    },
+    "640": {
+      "image": "assets/detail/640.webp",
+      "style": "dark"
+    },
+    "745": {
+      "image": "assets/detail/formlabs-form-4.webp",
+      "sheet": true,
+      "style": "studio",
+      "facts": {
+        "Baskı teknolojisi": "Low Force Display (LFD)",
+        "Dosya biçimleri": "STL, OBJ, 3MF",
+        "Malzeme uyumu": "Teklif alırken kullanacağınız reçineyi belirtin. Profil ve lisans kapsamını birlikte kontrol edelim."
+      },
+      "source": "https://formlabs.com/global/products/form-4-basic-package/"
+    },
+    "746": {
+      "image": "assets/detail/mask3d-gumbase.webp",
+      "sheet": true,
+      "viewport": {
+        "bottle": [
+          82,
+          209,
+          194,
+          500
+        ],
+        "sample": null
+      },
+      "facts": {
+        "Kullanım alanı": "Protez ve diş eti modellemesi",
+        "Ambalaj": "500 g",
+        "Renk seçenekleri": "Pembe"
+      }
+    },
+    "747": {
+      "image": "assets/detail/mask3d-gingiva.webp",
+      "sheet": true,
+      "viewport": {
+        "bottle": [
+          122,
+          173,
+          147,
+          379
+        ],
+        "sample": [
+          1188,
+          215,
+          344,
+          351
+        ]
+      },
+      "facts": {
+        "Kullanım alanı": "Esnek diş eti modeli",
+        "Ambalaj": "1 kg"
+      }
+    },
+    "748": {
+      "image": "assets/detail/mask3d-denture-resin.webp",
+      "sheet": true,
+      "viewport": {
+        "bottle": [
+          93,
+          139,
+          144,
+          366
+        ],
+        "sample": [
+          1150,
+          203,
+          340,
+          343
+        ]
+      },
+      "facts": {
+        "Kullanım alanı": "Protez kaidesi",
+        "Ambalaj": "1 kg"
+      }
+    },
+    "749": {
+      "image": "assets/detail/mask3d-custom-tray.webp",
+      "sheet": true,
+      "viewport": {
+        "bottle": [
+          60,
+          175,
+          157,
+          410
+        ],
+        "sample": [
+          1153,
+          221,
+          354,
+          364
+        ]
+      },
+      "facts": {
+        "Kullanım alanı": "Kişiye özel ölçü kaşığı",
+        "Ambalaj": "1 kg"
+      }
+    },
+    "750": {
+      "image": "assets/detail/mask3d-surgical-guide.webp",
+      "sheet": true,
+      "viewport": {
+        "bottle": [
+          112,
+          140,
+          152,
+          387
+        ],
+        "sample": [
+          1163,
+          196,
+          345,
+          352
+        ]
+      },
+      "facts": {
+        "Kullanım alanı": "Cerrahi rehber üretimi",
+        "Ambalaj": "1 kg"
+      }
+    },
+    "751": {
+      "image": "assets/detail/mask3d-splint-hard.webp",
+      "sheet": true,
+      "viewport": {
+        "bottle": [
+          118,
+          171,
+          143,
+          366
+        ],
+        "sample": [
+          1147,
+          207,
+          334,
+          341
+        ]
+      },
+      "facts": {
+        "Kullanım alanı": "Splint ve plak baskısı",
+        "Ambalaj": "1 kg"
+      }
+    },
+    "752": {
+      "image": "assets/detail/mask3d-mock-up.webp",
+      "sheet": true,
+      "viewport": {
+        "bottle": [
+          71,
+          162,
+          145,
+          381
+        ],
+        "sample": [
+          1164,
+          194,
+          342,
+          353
+        ]
+      },
+      "facts": {
+        "Kullanım alanı": "Estetik tasarım provası",
+        "Ambalaj": "1 kg",
+        "Renk seçenekleri": "Light, Medium, Bleach"
+      }
+    },
+    "753": {
+      "image": "assets/detail/mask3d-temporary.webp",
+      "sheet": true,
+      "viewport": {
+        "bottle": [
+          74,
+          175,
+          152,
+          359
+        ],
+        "sample": [
+          1161,
+          219,
+          342,
+          353
+        ]
+      },
+      "facts": {
+        "Kullanım alanı": "Geçici restorasyon ve prova",
+        "Ambalaj": "1 kg",
+        "Renk seçenekleri": "Light, Medium, Bleach"
+      }
+    },
+    "757": {
+      "image": "assets/detail/mask3d-nano-kompozit.webp",
+      "sheet": true,
+      "viewport": {
+        "bottle": [
+          67,
+          136,
+          152,
+          405
+        ],
+        "sample": [
+          1154,
+          183,
+          346,
+          356
+        ]
+      },
+      "facts": {
+        "Kullanım alanı": "Dental restorasyon baskısı",
+        "Ambalaj": "1 kg",
+        "Renk seçenekleri": "Light"
+      }
+    },
+    "758": {
+      "image": "assets/detail/mask3d-model-z.webp",
+      "sheet": true,
+      "viewport": {
+        "bottle": [
+          65,
+          163,
+          155,
+          385
+        ],
+        "sample": [
+          1153,
+          240,
+          349,
+          337
+        ]
+      },
+      "facts": {
+        "Kullanım alanı": "Dental model üretimi",
+        "Ambalaj": "1 kg",
+        "Renk seçenekleri": "Mocha"
+      }
+    },
+    "759": {
+      "image": "assets/detail/mask3d-dental-model-pro.webp",
+      "sheet": true,
+      "viewport": {
+        "bottle": [
+          46,
+          174,
+          165,
+          398
+        ],
+        "sample": [
+          1163,
+          213,
+          360,
+          368
+        ]
+      },
+      "facts": {
+        "Kullanım alanı": "Dental model baskısı",
+        "Ambalaj": "1 kg",
+        "Renk seçenekleri": "Mocha, Derma, Gri"
+      }
+    }
+  }
+}
