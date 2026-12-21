@@ -15,7 +15,7 @@
   --soft:#eff7f8;
   --container:1240px;
   --side:clamp(24px,5.3vw,92px);
-  --header:80px;
+  --header:108px;
 }
 * {box-sizing:border-box}
 html {scroll-behavior:smooth;scroll-padding-top:var(--header)}
@@ -55,8 +55,8 @@ h3 {font-size:21px}
 .eyebrow::before {content:"";width:34px;height:2px;background:currentColor}
 header {position:sticky;top:0;z-index:8;background:#fff;border-bottom:1px solid #d9e6ec}
 .navigation,.navigation nav,.quick {display:flex;align-items:center}
-.navigation {height:calc(var(--header) - 1px);gap:clamp(30px,5.3vw,84px)}
-.logo {width:126px;aspect-ratio:2/1;display:block;overflow:hidden;flex-shrink:0}
+.navigation {height:calc(var(--header) - 1px);gap:clamp(24px,3.5vw,56px)}
+.logo {width:190px;aspect-ratio:2/1;display:block;overflow:hidden;flex-shrink:0}
 .logo img {width:100%}
 .navigation nav {gap:clamp(22px,2.6vw,42px);font-weight:700;font-size:15px}
 .navigation nav a {padding-block:12px}
@@ -265,8 +265,8 @@ dialog::backdrop {background:#071f35a8}
   .info p {font-size:13px}
 }
 @media (max-width:760px) {
-  :root {--header:66px;--side:20px}
-  .logo {width:102px}
+  :root {--header:84px;--side:20px}
+  .logo {width:146px}
   .navigation {gap:12px}
   .menu-toggle {display:inline-flex;order:3;border:0}
   .menu-toggle svg {height:23px;width:23px}
@@ -378,7 +378,7 @@ dialog::backdrop {background:#071f35a8}
 }
 @media (max-width:359px) {
   .quick .tel {display:none}
-  .logo {width:96px}
+  .logo {width:120px}
   .select select {font-size:12px;padding-left:9px;padding-right:23px}
   .select svg {width:13px;right:7px}
   .info h3 {font-size:15px}
@@ -390,4 +390,13 @@ dialog::backdrop {background:#071f35a8}
 }
 @media (prefers-reduced-motion:reduce) {
   *,html {scroll-behavior:auto;transition:none!important}
+}
+
+/* Keep the enlarged logo and contact controls within narrow screens. */
+@media (max-width: 399px) {
+  .logo {width:128px}
+  .quick .btn {padding-inline:9px}
+}
+@media (max-width: 359px) {
+  .logo {width:120px}
 }
