@@ -316,7 +316,9 @@
     "753": "assets/products/mask3d-temporary.webp",
     "757": "assets/products/mask3d-nano-kompozit.webp",
     "758": "assets/products/mask3d-model-z.webp",
-    "759": "assets/products/mask3d-dental-model-pro.webp"
+    "759": "assets/products/mask3d-dental-model-pro.webp",
+    "260001": "assets/products/3shape-e4.webp",
+    "260002": "assets/products/g-ceram-mf.webp"
   },
   "details": {
     "617": {
@@ -663,6 +665,14 @@
         "Ambalaj": "1 kg",
         "Renk seçenekleri": "Mocha, Derma, Gri"
       }
+    },
+    "260001": {
+      "image": "assets/products/3shape-e4.webp",
+      "style": "dark"
+    },
+    "260002": {
+      "image": "assets/products/g-ceram-mf.webp",
+      "style": "contain"
     }
   }
 }
