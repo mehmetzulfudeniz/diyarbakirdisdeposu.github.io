@@ -24,9 +24,25 @@
     "Şirin Dental",
     "VITA",
     "Zahndent",
-    "Zhermack"
+    "Zhermack",
+    "3Shape",
+    "G-CERAM"
   ],
   "products": [
+    [
+      260002,
+      "G-CERAM",
+      "MF Seramik Tozları",
+      "Porselen Tozları",
+      "Dentine, Incisal ve Glaze seçenekleri ile modelaj likidi. Renk ve ambalaj seçenekleri için teklif alın."
+    ],
+    [
+      260001,
+      "3Shape",
+      "E4 Dental Tarayıcı",
+      "Dental Tarayıcılar",
+      "Dental laboratuvar modellerinin dijital ortama aktarılması için masaüstü tarayıcı. Fiyat ve stok bilgisi için iletişime geçin."
+    ],
     [
       759,
       "Mask3D Systems",
