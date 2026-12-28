@@ -8,8 +8,8 @@
   <meta name="description" content="Diyarbakır Diş Deposu ürün kataloğunu inceleyin. Mask3D reçineler, Formlabs 3D yazıcılar, tarayıcılar, porselen ve laboratuvar ekipmanları için WhatsApp’tan teklif alın.">
   <link rel="preload" as="font" href="assets/layout/manrope.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="fetch" href="catalog.json" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="catalog.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261229">
+  <script defer src="catalog.js?v=20261229"></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org", "@type":"Store", "name":"Diyarbakır Diş Deposu",
@@ -45,6 +45,7 @@
       <button class="icon-btn menu-toggle" aria-label="Menüyü aç" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
       <nav id="links" aria-label="Ana menü">
         <a href="#urunler">Ürünler</a>
+        <a href="#kampanyalar">Kampanyalar</a>
         <a href="#hakkimizda">Hakkımızda</a>
         <a href="#iletisim">İletişim</a>
       </nav>
@@ -75,6 +76,10 @@
           </button>
         </div>
       </div>
+    </section>
+    <section class="campaign-section container" id="kampanyalar" aria-labelledby="campaign-heading">
+      <div class="campaign-header"><div><div class="eyebrow">FIRSATLAR</div><h2 id="campaign-heading">Kampanyalar</h2></div></div>
+      <div id="public-campaigns" class="public-campaigns"><article class="campaign-banner"><div class="campaign-copy"><h3>Güncel kampanyalarımızı keşfedin</h3><p>Laboratuvar ihtiyaçlarınız için güncel fiyat ve kampanya bilgisi alın.</p><a class="btn primary" href="https://wa.me/905313854787?text=Merhaba%2C%20g%C3%BCncel%20kampanyalar%C4%B1n%C4%B1z%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank" rel="noopener">Kampanyaları sor</a></div></article></div>
     </section>
     <section class="catalog container" id="urunler" aria-labelledby="catalog-heading">
       <div class="catalog-top">
@@ -168,7 +173,7 @@
     </div>
     <div class="dialog-body">
       <button type="button" id="zoom" aria-label="Görseli büyüt" aria-haspopup="dialog"><img id="large" alt=""><span class="expand"><svg><use href="#expand"/></svg></span></button>
-      <p id="description"></p><dl id="facts"></dl>
+      <p id="large-price" class="catalog-price"></p><p id="description"></p><dl id="facts"></dl>
       <a class="text-link" id="source" target="_blank" rel="noopener noreferrer" hidden>Üretici sayfası <svg><use href="#out"/></svg></a>
     </div>
     <div class="dialog-actions"><a id="request" class="btn wa" target="_blank" rel="noopener noreferrer"><svg><use href="#whatsapp"/></svg>WhatsApp’tan teklif al</a></div>

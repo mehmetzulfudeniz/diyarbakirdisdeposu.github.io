@@ -5,6 +5,9 @@
     ['search', 'cat', 'brand', 'grid', 'viewer', 'zoomed'].map(id => [id, $(id)])
   );
   const pageSize = 12;
+  const money = n => new Intl.NumberFormat("tr-TR", {style:"currency",currency:"TRY"}).format(n);
+  const validPrice = n => typeof n === "number" && Number.isFinite(n) && n >= 0;
+  function showPrice(el, price = {}) { el.replaceChildren(); if (validPrice(price.regular)) { if (validPrice(price.sale) && price.sale < price.regular) el.append(make("s",money(price.regular)), make("strong",money(price.sale))); else el.append(make("strong",money(price.regular))); } else el.textContent = "Fiyat için teklif alın"; }
   let items = [], limit = pageSize;
   const whatsapp = message => 'https://wa.me/905313854787?text=' + encodeURIComponent(message);
   const label = item => [item.brand, item.name].filter(Boolean).join(' ');
@@ -28,7 +31,7 @@
     const meta = data.details?.[id] || {};
     const thumb = asset(data.images?.[id]);
     const item = {
-      id, brand, name, category, description, meta, thumb,
+      id, brand, name, category, description, meta, thumb, price: data.prices?.[id] || {},
       full: asset(meta.image) || thumb,
       tag: brand || meta.type || category
     };
@@ -123,7 +126,9 @@
     if (item.thumb) previews?.observe(photo);
     el.querySelector('.brand').textContent = item.tag;
     title.textContent = item.name;
-    el.querySelector('p').textContent = item.description || item.category;
+    const desc = el.querySelector('p');
+    desc.textContent = item.description || item.category;
+    const price = make('div'); price.className = 'catalog-price'; showPrice(price,item.price); desc.after(price);
     for (const trigger of [photo, title, detail]) {
       trigger.setAttribute('aria-label', name + ' ürününü incele');
       trigger.onclick = () => openItem(item);
@@ -179,6 +184,7 @@
       $('large').alt = label(item) + (item.meta.sheet ? ' ürün föyü' : '');
     }
     $('description').textContent = item.description;
+    if ($('large-price')) showPrice($('large-price'),item.price);
     $('request').href = quote(item);
     const facts = {...item.meta.facts};
     if (!item.brand) facts['Üretici markası'] = 'WhatsApp teklifinde marka ve stok bilgisini birlikte isteyin.';
@@ -232,16 +238,38 @@
     const lines = [...new FormData(e.currentTarget)].filter(([,v]) => v.trim()).map(([k,v]) => titles[k] + ': ' + v.trim());
     location.href = whatsapp(lines.join('\n'));
   };
+  function renderCampaigns(data) {
+    const container = $('public-campaigns');
+    if (!container) return;
+    const campaigns = (Array.isArray(data.campaigns) ? data.campaigns : []).filter(c => c && c.active === true && typeof c.title === 'string' && c.title.trim());
+    if (!campaigns.length) return;
+    container.replaceChildren(...campaigns.map(c => {
+      const article = make('article'); article.className = 'campaign-banner';
+      const copy = make('div'); copy.className = 'campaign-copy';
+      copy.append(make('h3',c.title),make('p',typeof c.description === 'string' ? c.description : ''));
+      const product = items.find(i => String(i.id) === String(c.productId));
+      if (product) {
+        copy.append(make('p',label(product)));
+        const price = make('div'); price.className='catalog-price';showPrice(price,product.price);copy.append(price);
+      }
+      const actions = make('div'); actions.className='campaign-actions';
+      if(product){const detail = make('button','Ürünü incele');detail.className='btn outline';detail.onclick=()=>openItem(product);actions.append(detail);}
+      const link = make('a','Kampanya hakkında bilgi al');link.className='btn primary';link.href=whatsapp('Merhaba, '+ c.title +' kampanyası hakkında bilgi alabilir miyim?');link.target='_blank';link.rel='noopener noreferrer';actions.append(link);copy.append(actions);article.append(copy);
+      if(product?.thumb){const img=make('img');img.src=product.thumb;img.alt=label(product);img.loading='lazy';article.append(img);}
+      return article;
+    }));
+  }
   async function init() {
     $('failed').hidden = true;
     $('count').textContent = 'Yükleniyor…';
     try {
-      const response = await fetch('catalog.json');
+      const response = await fetch('catalog.json', {cache:'no-cache'});
       if (!response.ok) throw Error('HTTP ' + response.status);
       const data = await response.json();
       items = data.products.map(p => entry(p, data));
       filters(data);
       refresh();
+      renderCampaigns(data);
       const featured = items.find(i => i.id === 745);
       if (featured) {
         $('feature').disabled = false;

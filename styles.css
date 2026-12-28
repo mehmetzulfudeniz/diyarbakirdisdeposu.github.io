@@ -400,3 +400,19 @@ dialog::backdrop {background:#071f35a8}
 @media (max-width: 359px) {
   .logo {width:120px}
 }
+
+/* Managed campaigns and prices */
+.campaign-section {padding:32px 0 16px;scroll-margin-top:16px}
+.campaign-header {margin-bottom:18px}
+.campaign-header h2 {margin-top:8px}
+.public-campaigns {display:grid;gap:16px}
+.campaign-banner {display:flex;align-items:center;justify-content:space-between;gap:22px;background:linear-gradient(115deg,#e8f6f7,#f5fafb);border:1px solid #cce4e7;border-radius:20px;padding:clamp(20px,3vw,36px);overflow:hidden}
+.campaign-copy {flex:1;min-width:0}
+.campaign-copy h3 {font-size:clamp(22px,2.5vw,32px);margin-bottom:9px;overflow-wrap:anywhere}
+.campaign-copy p {color:var(--muted);margin-bottom:13px;white-space:pre-line;overflow-wrap:anywhere}
+.campaign-banner img {width:min(30%,220px);max-height:190px;object-fit:contain;border-radius:12px;background:white}
+.campaign-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
+.catalog-price {display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;color:var(--ocean);font-weight:750;font-size:14px;margin:6px 0}
+.catalog-price strong {font-size:19px}
+.catalog-price s {font-size:13px;color:var(--muted);font-weight:500}
+@media(max-width:560px){.campaign-section{padding-top:24px}.campaign-banner{flex-direction:column-reverse;align-items:stretch;padding:20px}.campaign-banner img{width:100%;max-height:150px}.campaign-actions .btn{width:100%}}
