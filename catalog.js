@@ -244,9 +244,9 @@
     const campaigns = (Array.isArray(data.campaigns) ? data.campaigns : []).filter(c => c && c.active === true && typeof c.title === 'string' && c.title.trim());
     if (!campaigns.length) return;
     container.replaceChildren(...campaigns.map(c => {
-      const article = make('article'); article.className = 'campaign-banner';
+      const article = make('article'); const poster=asset(c.image); article.className = poster ? 'campaign-banner campaign-poster' : 'campaign-banner';
       const copy = make('div'); copy.className = 'campaign-copy';
-      copy.append(make('h3',c.title),make('p',typeof c.description === 'string' ? c.description : ''));
+      copy.append(make('h3',c.title)); if(typeof c.description === 'string' && c.description.trim())copy.append(make('p',c.description));
       const product = items.find(i => String(i.id) === String(c.productId));
       if (product) {
         copy.append(make('p',label(product)));
@@ -254,8 +254,9 @@
       }
       const actions = make('div'); actions.className='campaign-actions';
       if(product){const detail = make('button','Ürünü incele');detail.className='btn outline';detail.onclick=()=>openItem(product);actions.append(detail);}
-      const link = make('a','Kampanya hakkında bilgi al');link.className='btn primary';link.href=whatsapp('Merhaba, '+ c.title +' kampanyası hakkında bilgi alabilir miyim?');link.target='_blank';link.rel='noopener noreferrer';actions.append(link);copy.append(actions);article.append(copy);
-      if(product?.thumb){const img=make('img');img.src=product.thumb;img.alt=label(product);img.loading='lazy';article.append(img);}
+      const link = make('a','Kampanya hakkında bilgi al');link.className='btn primary';link.href=whatsapp('Merhaba, '+ c.title +' kampanyası hakkında bilgi alabilir miyim?');link.target='_blank';link.rel='noopener noreferrer';actions.append(link);copy.append(actions);
+      if(poster){const a=make('a');a.className='campaign-image-link';a.href=poster;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',c.title+' afişini tam boyutta aç');const img=make('img');img.src=poster;img.alt=c.title+' kampanya afişi';img.loading='lazy';img.decoding='async';a.append(img);article.append(a);}article.append(copy);
+      if(!poster&&product?.thumb){const img=make('img');img.src=product.thumb;img.alt=label(product);img.loading='lazy';article.append(img);}
       return article;
     }));
   }

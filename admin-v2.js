@@ -7,7 +7,9 @@
  const validAsset=p=>typeof p==='string'&&/^assets\/[a-zA-Z0-9_/-]+\.(webp|png|jpe?g|avif)$/i.test(p)?p:'';
  const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
  let data, original, dirty=false, busy=false, productId=null, campaignId=null, pending=null, processing=false, editorBase='', campaignBase='';
- const changes=new Map();
+ const changes=new Map(), campaignChanges=new Map(), campaignPreviewCache=new Map();
+ let campaignPending=null, campaignRemove=false;
+ const campaignPhoto=c=>c?(campaignChanges.get(c.id)?.uri||campaignPreviewCache.get(c.image)||validAsset(c.image)):"";
  const status=t=>$('status').textContent=t;
  const setDirty=()=>{dirty=true;sync()};
  function sync(){ $('total').textContent=data?.products.length??'—'; $('publish').disabled=!dirty||busy; $('dirty-label').textContent=dirty?'Yayınlanmamış değişiklikler':'Değişiklik yok'; }
@@ -17,7 +19,7 @@
  const findProduct=id=>data.products.find(p=>key(p[0])===key(id));
  function productSnapshot(){return JSON.stringify(['name','brand','cat','desc','price','sale'].map(id=>$(id).value));}
  function campaignSnapshot(){return JSON.stringify(['campaign-title','campaign-desc','campaign-product'].map(id=>$(id).value).concat($('campaign-active').checked));}
- function closeDialog(id){if(busy||processing)return;if(id==='editor'&&(pending||productSnapshot()!==editorBase)&&!confirm('Kaydedilmemiş değişiklikler kapatılsın mı?'))return;if(id==='campaign-editor'&&campaignSnapshot()!==campaignBase&&!confirm('Kaydedilmemiş değişiklikler kapatılsın mı?'))return;$(id).close();if(id==='publish-dialog')$('token').value='';}
+ function closeDialog(id){if(busy||processing)return;if(id==='editor'&&(pending||productSnapshot()!==editorBase)&&!confirm('Kaydedilmemiş değişiklikler kapatılsın mı?'))return;if(id==='campaign-editor'&&(campaignPending||campaignRemove||campaignSnapshot()!==campaignBase)&&!confirm('Kaydedilmemiş değişiklikler kapatılsın mı?'))return;$(id).close();if(id==='publish-dialog')$('token').value='';}
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeDialog(b.dataset.close));
  for(const id of ['editor','campaign-editor','publish-dialog'])$(id).addEventListener('cancel',e=>{e.preventDefault();closeDialog(id)});
  function updateLists(){
@@ -43,7 +45,7 @@
  }));$('empty').hidden=!!rows.length;
  }
  function renderCampaigns(){
- $('campaign-list').replaceChildren(...data.campaigns.map(c=>{const b=make('button',undefined,'campaign-row');b.type='button';b.onclick=()=>openCampaign(c.id);const title=make('div',c.title);title.append(make('span',c.active?'Sitede gösterilecek':'Gizli'));b.append(title,make('span','Düzenle ›'));return b;}));
+ $('campaign-list').replaceChildren(...data.campaigns.map(c=>{const b=make('button',undefined,'campaign-row');b.type='button';b.onclick=()=>openCampaign(c.id);const title=make('div',c.title,'campaign-row-title');title.append(make('span',c.active?'Sitede gösterilecek':'Gizli'));const thumb=make('div',undefined,'campaign-thumb');const src=campaignPhoto(c);if(src){const img=make('img');img.src=src;img.alt='';img.loading='lazy';thumb.append(img);}else thumb.textContent='Afiş yok';b.append(thumb,title,make('span','Düzenle ›'));return b;}));
  $('campaign-empty').hidden=!!data.campaigns.length;
  }
  function preview(src){$('preview').hidden=!src;$('photo-placeholder').hidden=!!src;if(src)$('preview').src=src;else $('preview').removeAttribute('src');}
@@ -70,9 +72,35 @@
  catch(err){$('product-error').textContent=err.message;}
  };
  $('del').onclick=()=>{if(productId===null||!confirm('Bu ürün katalogdan kaldırılsın mı?'))return;const id=key(productId);data.products=data.products.filter(p=>key(p[0])!==id);delete data.images[id];delete data.details[id];delete data.prices[id];changes.delete(id);for(const c of data.campaigns)if(key(c.productId)===id)c.productId='';$('editor').close();updateLists();setDirty();status('Ürün kaldırıldı. Değişiklik henüz yayınlanmadı.');};
- function openCampaign(id=null){if(!data||busy)return;campaignId=id;const c=data.campaigns.find(c=>c.id===id);$('campaign-title').value=c?.title||'';$('campaign-desc').value=c?.description||'';$('campaign-product').replaceChildren(new Option('Ürün seçme',''),...data.products.map(p=>new Option([p[1],p[2]].filter(Boolean).join(' '),key(p[0]))));$('campaign-product').value=c?.productId||'';$('campaign-active').checked=c?.active??true;$('campaign-del').hidden=!c;$('campaign-error').textContent='';campaignBase=campaignSnapshot();$('campaign-editor').showModal();}
- $('campaign-form').onsubmit=e=>{e.preventDefault();const title=clean($('campaign-title').value);if(!title){$('campaign-error').textContent='Başlık gerekli.';return;}const c={id:campaignId??uid(),title,description:clean($('campaign-desc').value),productId:$('campaign-product').value,active:$('campaign-active').checked};const i=data.campaigns.findIndex(x=>x.id===c.id);if(i<0)data.campaigns.unshift(c);else data.campaigns[i]=c;$('campaign-editor').close();setDirty();renderCampaigns();status('Kampanya kaydedildi. Yayınlayınca sitede görünür.');};
- $('campaign-del').onclick=()=>{if(!confirm('Kampanya kaldırılsın mı?'))return;data.campaigns=data.campaigns.filter(c=>c.id!==campaignId);$('campaign-editor').close();setDirty();renderCampaigns();status('Kampanya kaldırıldı.');};
+ function showCampaignPhoto(src){
+ $('campaign-preview').hidden=!src;$('campaign-photo-placeholder').hidden=!!src;$('campaign-remove-image').hidden=!src;
+ if(src)$('campaign-preview').src=src;else $('campaign-preview').removeAttribute('src');
+ }
+ function openCampaign(id=null){
+ if(!data||busy)return;campaignId=id;campaignPending=null;campaignRemove=false;
+ const c=data.campaigns.find(c=>c.id===id);$('campaign-editor-title').textContent=c?'Kampanyayı düzenle':'Yeni kampanya';
+ $('campaign-title').value=c?.title||'';$('campaign-desc').value=c?.description||'';$('campaign-product').replaceChildren(new Option('Ürün seçme',''),...data.products.map(p=>new Option([p[1],p[2]].filter(Boolean).join(' '),key(p[0]))));$('campaign-product').value=c?.productId||'';$('campaign-active').checked=c?.active??true;$('campaign-del').hidden=!c;$('campaign-error').textContent='';
+ $('campaign-photo').value='';$('campaign-photo-status').textContent='Dikey, kare veya yatay afiş yükleyebilirsiniz. Görsel kırpılmaz.';showCampaignPhoto(campaignPhoto(c));
+ campaignBase=campaignSnapshot();$('campaign-editor').showModal();
+ }
+ $('campaign-photo').onchange=async()=>{
+ const file=$('campaign-photo').files[0];if(!file||processing||busy)return;
+ processing=true;$('campaign-save').disabled=true;$('campaign-photo').disabled=true;$('campaign-remove-image').disabled=true;$('campaign-photo-status').textContent='Afiş hazırlanıyor…';let bitmap;
+ try{bitmap=await decode(file);campaignPending=encode(bitmap,2000,.93);campaignRemove=false;showCampaignPhoto(campaignPending);$('campaign-photo-status').textContent='Afiş hazır. Kaydedip yayınlayın.';}
+ catch(e){$('campaign-photo-status').textContent='Görsel açılamadı. JPG, PNG veya WebP deneyin.';}
+ finally{bitmap?.close?.();processing=false;$('campaign-save').disabled=false;$('campaign-photo').disabled=false;$('campaign-remove-image').disabled=false;}
+ };
+ $('campaign-remove-image').onclick=()=>{if(processing||busy)return;campaignPending=null;campaignRemove=true;$('campaign-photo').value='';showCampaignPhoto('');$('campaign-photo-status').textContent='Afiş kaldırıldı. Kaydedip yayınlayın.';};
+ $('campaign-form').onsubmit=e=>{
+ e.preventDefault();if(processing||busy)return;const title=clean($('campaign-title').value);if(!title){$('campaign-error').textContent='Başlık gerekli.';return;}
+ const previous=data.campaigns.find(c=>c.id===campaignId);
+ const c={...previous,id:campaignId??uid(),title,description:clean($('campaign-desc').value),productId:$('campaign-product').value,active:$('campaign-active').checked};
+ if(campaignPending){c.image='assets/campaigns/afis-'+uid()+'.webp';campaignChanges.set(c.id,{path:c.image,uri:campaignPending});}
+ else if(campaignRemove){delete c.image;campaignChanges.delete(c.id);}
+ const i=data.campaigns.findIndex(x=>x.id===c.id);if(i<0)data.campaigns.unshift(c);else data.campaigns[i]=c;
+ campaignPending=null;campaignRemove=false;$('campaign-editor').close();setDirty();renderCampaigns();status('Kampanya kaydedildi. Yayınlayınca sitede görünür.');
+ };
+ $('campaign-del').onclick=()=>{if(processing||busy||!confirm('Kampanya kaldırılsın mı?'))return;campaignChanges.delete(campaignId);data.campaigns=data.campaigns.filter(c=>c.id!==campaignId);$('campaign-editor').close();setDirty();renderCampaigns();status('Kampanya kaldırıldı.');};
  $('apply').onclick=()=>{const cats=lines('cats'),brands=lines('brands');if(!cats.length){status('En az bir kategori gerekli.');return;}const old=data.categories;for(const p of data.products)if(!cats.includes(p[3]))p[3]=cats[old.indexOf(p[3])]||cats[0];data.categories=cats;data.brands=[...new Set([...brands,...data.products.map(p=>p[1]).filter(Boolean)])];updateLists();setDirty();status('Başlıklar kaydedildi.');};
  $('search').oninput=$('filter').onchange=()=>data&&renderProducts();$('add').onclick=()=>openProduct();$('campaign-add').onclick=()=>openCampaign();
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(t=>{t.setAttribute('aria-selected',String(t===b));$(t.dataset.tab).hidden=t!==b;});});
@@ -84,10 +112,11 @@
  const raw=Uint8Array.from(atob(file.content),c=>c.charCodeAt(0));
  if(JSON.stringify(JSON.parse(new TextDecoder().decode(raw)))!==original)throw Error('Katalog başka bir yerde güncellenmiş. Yayınlamadan önce güncel kataloğu kontrol edin; mevcut taslağınız korunuyor.');
  const tree=[];for(const [id,pair]of changes){for(const [path,uri]of [[data.images[id],pair.small],[data.details[id].image,pair.big]]){const blob=await github('/git/blobs','POST',{content:uri.split(',')[1],encoding:'base64'});tree.push({path,mode:'100644',type:'blob',sha:blob.sha});}}
+ for(const [id,entry] of campaignChanges){const c=data.campaigns.find(c=>c.id===id);if(!c||c.image!==entry.path)continue;const blob=await github('/git/blobs','POST',{content:entry.uri.split(',')[1],encoding:'base64'});tree.push({path:entry.path,mode:'100644',type:'blob',sha:blob.sha});}
  tree.push({path:'catalog.json',mode:'100644',type:'blob',content:JSON.stringify(data,null,2)+'\n'});
  const next=await github('/git/trees','POST',{base_tree:head.commit.tree.sha,tree});const commit=await github('/git/commits','POST',{message:'Mağaza kataloğunu güncelle',tree:next.sha,parents:[head.sha]});
  await github('/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});
- original=JSON.stringify(data);changes.clear();dirty=false;sync();
+ original=JSON.stringify(data);changes.clear();for(const entry of campaignChanges.values())campaignPreviewCache.set(entry.path,entry.uri);campaignChanges.clear();dirty=false;sync();
  }
  $('publish-form').onsubmit=async e=>{e.preventDefault();if(busy)return;const token=clean($('token').value);if(!token)return;busy=true;$('confirm-publish').disabled=true;$('token').disabled=true;$('publish-error').textContent='';status('Değişiklikler yayınlanıyor…');
  try{await publish(token);$('publish-dialog').close();status('Yayınlama başarılı. GitHub Pages birkaç dakika içinde güncellenebilir.');}
