@@ -289,7 +289,7 @@
     $('failed').hidden = true;
     $('count').textContent = 'Yükleniyor…';
     try {
-      const response = await fetch('catalog.json', {cache:'no-cache'});
+      const response = await fetch('catalog.json?v='+Date.now(), {cache:'no-cache'});
       if (!response.ok) throw Error('HTTP ' + response.status);
       const data = await response.json();
       items = data.products.map(p => entry(p, data));

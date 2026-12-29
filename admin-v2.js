@@ -127,7 +127,7 @@
  finally{busy=false;$('token').value='';$('token').disabled=false;$('confirm-publish').disabled=false;sync();}
  };
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
- async function init(){try{const response=await fetch('catalog.json',{cache:'no-store'});if(!response.ok)throw Error();data=await response.json();if(!Array.isArray(data.products)||!Array.isArray(data.categories)||!data.categories.length)throw Error();original=JSON.stringify(data);data.images||={};data.details||={};data.brands||=[];data.prices||={};data.campaigns||=[];updateLists();status('Katalog hazır.');}catch{status('Katalog yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin.');document.querySelectorAll('button').forEach(b=>b.disabled=true);}}
+ async function init(){try{const response=await fetch('catalog.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error();data=await response.json();if(!Array.isArray(data.products)||!Array.isArray(data.categories)||!data.categories.length)throw Error();original=JSON.stringify(data);data.images||={};data.details||={};data.brands||=[];data.prices||={};data.campaigns||=[];updateLists();status('Katalog hazır.');}catch{status('Katalog yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin.');document.querySelectorAll('button').forEach(b=>b.disabled=true);}}
  init();
 })();
 
