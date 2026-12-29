@@ -674,5 +674,20 @@
       "image": "assets/products/g-ceram-mf.webp",
       "style": "contain"
     }
-  }
+  },
+  "campaigns": [
+    {
+      "id": "laboratuvar-firsatlari",
+      "title": "Laboratuvar fırsatları",
+      "description": "Dijital üretim, tarama, seramik ve laboratuvar ekipmanlarında seçili ürünleri keşfedin. Kampanya fiyatı ve stok bilgisi için teklif alın.",
+      "productIds": [
+        "745",
+        "260001",
+        "260002",
+        "635"
+      ],
+      "productId": "745",
+      "active": true
+    }
+  ]
 }

@@ -238,27 +238,52 @@
     const lines = [...new FormData(e.currentTarget)].filter(([,v]) => v.trim()).map(([k,v]) => titles[k] + ': ' + v.trim());
     location.href = whatsapp(lines.join('\n'));
   };
+  const campaignPage = document.body.classList.contains('campaign-page');
+  function campaignProducts(c) {
+    const ids = Array.isArray(c.productIds) ? c.productIds : [c.productId];
+    return [...new Set(ids.map(String))].map(id => items.find(i => String(i.id) === id)).filter(Boolean);
+  }
+  function campaignLink(c) { return 'kampanyalar.html?kampanya=' + encodeURIComponent(c.id); }
+  function campaignVisual(item) {
+    const tile = make('div'); tile.className='campaign-tile';
+    const img = make('img'); img.src=item.thumb; img.alt=label(item); img.decoding='async';
+    if(item.thumb) tile.append(img);
+    tile.append(make('span',label(item))); return tile;
+  }
   function renderCampaigns(data) {
     const container = $('public-campaigns');
     if (!container) return;
     const campaigns = (Array.isArray(data.campaigns) ? data.campaigns : []).filter(c => c && c.active === true && typeof c.title === 'string' && c.title.trim());
-    if (!campaigns.length) return;
-    container.replaceChildren(...campaigns.map(c => {
-      const article = make('article'); const poster=asset(c.image); article.className = poster ? 'campaign-banner campaign-poster' : 'campaign-banner';
-      const copy = make('div'); copy.className = 'campaign-copy';
-      copy.append(make('h3',c.title)); if(typeof c.description === 'string' && c.description.trim())copy.append(make('p',c.description));
-      const product = items.find(i => String(i.id) === String(c.productId));
-      if (product) {
-        copy.append(make('p',label(product)));
-        const price = make('div'); price.className='catalog-price';showPrice(price,product.price);copy.append(price);
+    const selected = new URLSearchParams(location.search).get('kampanya');
+    const visible = campaignPage && selected ? campaigns.filter(c=>String(c.id)===selected) : campaigns;
+    container.replaceChildren();
+    if(!visible.length) {
+      const msg=make('article');msg.className='campaign-banner';
+      const copy=make('div');copy.className='campaign-copy';copy.append(make('h3',selected?'Kampanya bulunamadı':'Yeni kampanyalar yakında'),make('p','Güncel fiyat ve stok bilgisi için bize ulaşın.'));
+      const link=make('a',selected?'Tüm kampanyalar':'WhatsApp’tan bilgi al');link.className='btn primary';link.href=selected?'kampanyalar.html':whatsapp('Merhaba, güncel kampanyalar hakkında bilgi alabilir miyim?');copy.append(link);msg.append(copy);container.append(msg);return;
+    }
+    for(const c of visible){
+      const products=campaignProducts(c),poster=asset(c.image);
+      if(campaignPage){
+        const section=make('section');section.className='campaign-detail';
+        const intro=make('div');intro.className='campaign-detail-intro';intro.append(make('h3',c.title));
+        if(c.description)intro.append(make('p',c.description));
+        const contact=make('a','Kampanya için teklif al');contact.className='btn primary';contact.href=whatsapp('Merhaba, '+c.title+' kampanyası hakkında bilgi alabilir miyim?');contact.target='_blank';contact.rel='noopener noreferrer';intro.append(contact);section.append(intro);
+        if(poster){const link=make('a');link.href=poster;link.target='_blank';link.rel='noopener noreferrer';link.className='campaign-detail-poster';const img=make('img');img.src=poster;img.alt=c.title+' kampanya afişi';link.append(img);section.append(link);}
+        if(products.length){const group=make('div');group.className='grid campaign-products';products.forEach(item=>group.append(card(item)));section.append(make('h4','Kampanyadaki ürünler'),group);}
+        container.append(section);
+      }else{
+        const link=make('a');link.className='campaign-feature';link.href=campaignLink(c);link.setAttribute('aria-label',c.title+' kampanyasını incele');
+        const copy=make('div');copy.className='campaign-feature-copy';copy.append(make('span','KAMPANYA'),make('h3',c.title));
+        if(c.description)copy.append(make('p',c.description));
+        const action=make('span','Kampanyayı incele →');action.className='campaign-feature-cta';copy.append(action);link.append(copy);
+        const visual=make('div');visual.className='campaign-feature-visual';
+        if(poster){const img=make('img');img.src=poster;img.alt=c.title+' kampanya afişi';img.className='campaign-feature-poster';visual.append(img);}
+        else products.slice(0,4).forEach(item=>visual.append(campaignVisual(item)));
+        if(visual.childElementCount)link.append(visual);else link.classList.add('campaign-no-visual');
+        container.append(link);
       }
-      const actions = make('div'); actions.className='campaign-actions';
-      if(product){const detail = make('button','Ürünü incele');detail.className='btn outline';detail.onclick=()=>openItem(product);actions.append(detail);}
-      const link = make('a','Kampanya hakkında bilgi al');link.className='btn primary';link.href=whatsapp('Merhaba, '+ c.title +' kampanyası hakkında bilgi alabilir miyim?');link.target='_blank';link.rel='noopener noreferrer';actions.append(link);copy.append(actions);
-      if(poster){const a=make('a');a.className='campaign-image-link';a.href=poster;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',c.title+' afişini tam boyutta aç');const img=make('img');img.src=poster;img.alt=c.title+' kampanya afişi';img.loading='lazy';img.decoding='async';a.append(img);article.append(a);}article.append(copy);
-      if(!poster&&product?.thumb){const img=make('img');img.src=product.thumb;img.alt=label(product);img.loading='lazy';article.append(img);}
-      return article;
-    }));
+    }
   }
   async function init() {
     $('failed').hidden = true;
@@ -288,3 +313,4 @@
   $('retry').onclick = init;
   init();
 })();
+
